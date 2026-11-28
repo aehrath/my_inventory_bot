@@ -88,6 +88,10 @@ nvm install 22
 nvm use
 ```
 
+Clone `my_bot_ui` beside this repository before installing. Inventory Bot uses the
+shared UI from `../my_bot_ui` and requires version 1.4.0 or newer. If the
+version check fails, update that checkout and run `npm install` again.
+
 ```bash
 npm install
 npm run dev

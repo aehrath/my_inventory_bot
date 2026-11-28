@@ -15,6 +15,7 @@ import { SourceDocumentDateCell, SourceDocumentSellerCell, SourceDocumentsCell }
 import { defaultStateTaxSettings, stateName, stateTaxDefaults } from "./tax-data";
 import type { TaxAddress, TaxRateLookup, TaxRateLookupResponse, TaxSourceStatus } from "./tax-rate-types";
 import { compareGridValues, moveGridColumn, useDataGridSelection, useUndoRedoState } from "@aehrath/bot-ui";
+import robotWaving from "@aehrath/bot-ui/assets/robot-waving.svg";
 
 type View = "dashboard" | "products" | "customers" | "activity" | "cogs" | "expenses" | "taxes" | "history" | "data" | "changelog";
 type MovementType = "purchase" | "sale" | "production_use" | "personal_use" | "adjustment";
@@ -341,7 +342,7 @@ export default function Home() {
       <aside className="sidebar">
         <div className="brand"><div className="brandMark">IB</div><div><strong>InventoryBot</strong><span>inventory co-pilot</span></div></div>
         <nav>{nav.map((item) => <button key={item.id} className={view === item.id ? "active" : ""} onClick={() => setView(item.id)}><i>{icons[item.id]}</i>{item.label}</button>)}</nav>
-        <div className="sideTip"><img src="/robot.svg" alt="InventoryBot, a waving robot" /><strong>Everything adds up.</strong><p>Your data stays in this server&apos;s private local database.</p></div>
+        <div className="sideTip"><img src={robotWaving} alt="InventoryBot, a waving robot" /><strong>Everything adds up.</strong><p>Your data stays in this server&apos;s private local database.</p></div>
         <div className={`saveStatus ${saving}`}><span />{saving === "saving" ? "Saving changes…" : saving === "error" ? "Save unavailable" : "All changes saved"}</div>
       </aside>
 
@@ -379,7 +380,7 @@ function Changelog() {
   return <div className="changelogLayout">
     <section className="changelogHero">
       <div><span className="pill good">InventoryBot {latest.version}</span><h2>What&apos;s new in InventoryBot</h2><p>Every useful addition, workflow improvement, and important fix—kept in one tidy timeline.</p></div>
-      <img src="/robot.svg" alt="InventoryBot robot presenting the changelog" />
+      <img src={robotWaving} alt="InventoryBot robot presenting the changelog" />
     </section>
     <section className="releaseTimeline" aria-label="InventoryBot release history">
       {changelogReleases.map((release, index) => <article className={`releaseCard${index === 0 ? " latest" : ""}`} key={release.version}>
@@ -401,7 +402,7 @@ function Dashboard({ state, metrics, onView, onUse }: { state: AppState; metrics
   const recent = state.movements.slice(0, 5);
   const ownRate = resolveAddressRate(state.settings.ownAddress, state.settings).totalRate;
   return <div className="stack">
-    <section className="hero"><div><span className="pill good">Inventory is under control</span><h2>Know what you have.<br />Know what it&apos;s worth.</h2><p>InventoryBot keeps your shelf counts, profit, and tax numbers in one tidy place.</p><button className="dark" onClick={() => onView("products")}>Review inventory {icons.arrow}</button></div><div className="heroVisual"><div className="orbit one">$</div><div className="orbit two">#</div><img src="/robot.svg" alt="InventoryBot robot" /></div></section>
+    <section className="hero"><div><span className="pill good">Inventory is under control</span><h2>Know what you have.<br />Know what it&apos;s worth.</h2><p>InventoryBot keeps your shelf counts, profit, and tax numbers in one tidy place.</p><button className="dark" onClick={() => onView("products")}>Review inventory {icons.arrow}</button></div><div className="heroVisual"><div className="orbit one">$</div><div className="orbit two">#</div><img src={robotWaving} alt="InventoryBot robot" /></div></section>
     <section className="metricGrid">
       <Metric label="Inventory value" value={money.format(metrics.inventoryValue)} note={`${whole.format(metrics.units)} units on hand`} accent="green" />
       <Metric label={`Sales · ${state.settings.taxYear}`} value={money.format(metrics.revenue)} note={`${money.format(metrics.grossProfit)} gross profit`} accent="blue" />
